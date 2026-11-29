@@ -12,4 +12,9 @@ export const INDUSTRIES = [
   { code: 'CS100010', name: '커피-음료' },
 ]
 
+// 음식 이름을 비워 두면 고른 업종 이름으로 대신 부른다
+export function foodNameOf(base) {
+  return base.food?.trim() || INDUSTRIES.find((i) => i.code === base.industryCode)?.name || ''
+}
+
 export const SALES_MODES = ['매장 식사', '포장', '배달']

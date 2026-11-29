@@ -6,8 +6,9 @@ import FlowStepper from '../components/FlowStepper.jsx'
 import OutdatedNotice from '../components/OutdatedNotice.jsx'
 import { RealBadge } from '../components/Badges.jsx'
 import FactsRetryNotice from '../components/FactsRetryNotice.jsx'
-import { isFactFailed, retryFailedFacts } from '../api.js'
-import { assessmentScore, count, FAILED_TEXT, won } from '../format.js'
+import { retryFailedFacts } from '../api.js'
+import { assessmentScore, count, factText, won } from '../format.js'
+import { foodNameOf } from '../constants/industries.js'
 import { TOTAL_QUESTIONS } from '../constants/questions.js'
 import { analyzingPath, inputPath, questionsPath, SIMPLE_MODE } from '../constants/routes.js'
 
@@ -25,17 +26,16 @@ export default function SimpleResultPage() {
     const retried = await retryFailedFacts(facts, requestBody.districtCode, requestBody.industryCode)
     setSimpleResult((prev) => ({ ...prev, facts: retried }))
   }
-  const valueOrFailed = (sourceName, text) => (isFactFailed(facts, sourceName) ? FAILED_TEXT : text)
 
   const cards = [
     {
       tag: '수요', tone: 'green',
-      title: `분기 유동인구 ${valueOrFailed('pedestrians', count(facts.pedestrians, '명'))}`,
-      text: `상주인구 ${valueOrFailed('residents', count(facts.residents, '명'))}. 같은 분기 서울시 상권 자료 기준이에요.`,
+      title: `분기 유동인구 ${factText(facts, 'pedestrians', count(facts.pedestrians, '명'))}`,
+      text: `상주인구 ${factText(facts, 'residents', count(facts.residents, '명'))}. 같은 분기 서울시 상권 자료 기준이에요.`,
     },
     {
       tag: '경쟁', tone: 'blue',
-      title: `같은 업종 점포 ${valueOrFailed('stores', count(facts.sameIndustryStores, '곳'))}`,
+      title: `같은 업종 점포 ${factText(facts, 'stores', count(facts.sameIndustryStores, '곳'))}`,
       text: '같은 메뉴만으로는 눈에 띄기 어려울 수 있어요. 비슷한 업종도 함께 비교해보세요.',
     },
     {
@@ -55,7 +55,7 @@ export default function SimpleResultPage() {
       <span className="pill">간단 분석 결과 · 무료 · 광고 없음</span>
       <p className="muted small">음식·지역·판매 방식 기준의 간단 분석이에요. 예산과 운영 계획은 아직 반영하지 않았어요.</p>
       <h1 className="title">
-        {base.district?.name}에서 {base.food}, {score >= 70 ? '시작해볼 만해요.' : '조건을 더 살펴봐야 해요.'}
+        {base.district?.name}에서 {foodNameOf(base)}, {score >= 70 ? '시작해볼 만해요.' : '조건을 더 살펴봐야 해요.'}
       </h1>
       <SummaryBar analyzedBase={base} editTo={inputPath(SIMPLE_MODE)} />
 

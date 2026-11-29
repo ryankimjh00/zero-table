@@ -1,8 +1,7 @@
 // 보고서 03 경쟁과 가격: 상권 경쟁 참고값, 대표 메뉴 가격, 판매 방식별 운영 점검.
 import { RealBadge } from '../../components/Badges.jsx'
 import FactsRetryNotice from '../../components/FactsRetryNotice.jsx'
-import { isFactFailed } from '../../api.js'
-import { count, FAILED_TEXT, percent, won } from '../../format.js'
+import { count, exactWon, factText, percent, UNDECIDED_TEXT, won } from '../../format.js'
 
 const PRICE_NOTICE =
   '같은 메뉴의 주변 시세 자료가 없어 가격을 비교하지 않았어요. 근처 가게의 비슷한 메뉴 가격과 구성을 직접 둘러보거나 배달 앱에서 확인해 보세요.'
@@ -21,11 +20,8 @@ export default function CompetitionSection({
   menuPrice,
   salesModes = [],
 }) {
-  const displayPrice = won(menuPrice, '미입력')
+  const displayPrice = exactWon(menuPrice, UNDECIDED_TEXT)
   const checkedModes = salesModes.filter((mode) => SALES_MODE_CHECKS[mode])
-  // 점포 자료를 불러오지 못했으면 점포 칸 네 개에 '불러오지 못함'을 쓴다
-  const storesFailed = isFactFailed(facts, 'stores')
-  const storeValue = (text) => (storesFailed ? FAILED_TEXT : text)
 
   return (
     <section id="competition" className="report-section">
@@ -38,10 +34,10 @@ export default function CompetitionSection({
         <div className="panel">
           <h3>상권 경쟁 참고값 <RealBadge /></h3>
           <ul className="fact-list">
-            <li><span>같은 업종 점포 수</span><strong>{storeValue(count(facts.sameIndustryStores, '곳'))}</strong></li>
-            <li><span>프랜차이즈 점포 수</span><strong>{storeValue(count(facts.franchiseStores, '곳'))}</strong></li>
-            <li><span>개업률</span><strong>{storeValue(percent(facts.openRate))}</strong></li>
-            <li><span>폐업률</span><strong>{storeValue(percent(facts.closeRate))}</strong></li>
+            <li><span>같은 업종 점포 수</span><strong>{factText(facts, 'stores', count(facts.sameIndustryStores, '곳'))}</strong></li>
+            <li><span>프랜차이즈 점포 수</span><strong>{factText(facts, 'stores', count(facts.franchiseStores, '곳'))}</strong></li>
+            <li><span>개업률</span><strong>{factText(facts, 'stores', percent(facts.openRate))}</strong></li>
+            <li><span>폐업률</span><strong>{factText(facts, 'stores', percent(facts.closeRate))}</strong></li>
             <li><span>결제 1건당 금액</span><strong>{won(indicators?.averagePaymentAmount)}</strong></li>
             <li><span>점포당 월매출 참고값</span><strong>{won(indicators?.monthlySalesPerStore)}</strong></li>
           </ul>

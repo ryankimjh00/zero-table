@@ -19,6 +19,7 @@ export default function NumberQuestion({ question }) {
               inputMode="decimal"
               min="0"
               value={answers[field.key] ?? ''}
+              placeholder={undecided ? '' : `예: ${field.example}`}
               disabled={undecided}
               onChange={(e) => setAnswer(field.key, e.target.value)}
             />

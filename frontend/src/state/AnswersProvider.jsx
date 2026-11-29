@@ -4,12 +4,12 @@ import { AnswersContext } from './answersContext.js'
 import { DEFAULT_ANSWERS, NUMBER_FIELDS } from '../constants/questions.js'
 import { QUARTER } from '../api.js'
 
-// 첫 화면에 미리 채워 두는 예시 입력 (성수역 · 수제버거 · 포장)
+// 처음에는 아무것도 고르지 않은 상태로 시작한다
 const DEFAULT_BASE = {
-  food: '수제버거',
-  industryCode: 'CS100006',
-  district: { code: '3120052', name: '성수역', type: '발달상권', gu: '성동구', dong: '성수2가3동' },
-  salesModes: ['포장'],
+  food: '',
+  industryCode: '',
+  district: null,
+  salesModes: [],
 }
 
 // 새로고침해도 입력과 결과가 남도록 sessionStorage에 저장한다. 탭을 닫으면 지워진다.
