@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import { FACT_SOURCE_LABELS, isFactFailed } from '../api.js'
 
-// usedSources: 이 구역이 쓰는 자료 이름들, onRetry: 실패한 자료를 다시 받아 결과에 반영하는 함수
 export default function FactsRetryNotice({ facts, usedSources, onRetry }) {
   const [retrying, setRetrying] = useState(false)
   const failedLabels = usedSources

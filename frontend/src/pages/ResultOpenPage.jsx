@@ -32,7 +32,7 @@ export default function ResultOpenPage() {
         </div>
         <p className="muted small">광고 시청으로 받은 크레딧은 이번 결과를 여는 데 사용돼요.</p>
         <button type="button" className="btn primary block" onClick={watchAd} disabled={watching}>
-          {watching ? '광고 시청 중… (더미)' : '광고 보고 크레딧으로 이번 결과 열기'}
+          {watching ? '광고 시청 중…' : '광고 보고 크레딧으로 이번 결과 열기'}
         </button>
         <button type="button" className="btn ghost block" onClick={() => navigate(questionsPath(LAST_QUESTION_STEP))}>읽지 않고 닫기</button>
       </div>

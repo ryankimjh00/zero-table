@@ -124,7 +124,7 @@ export async function retryFailedFacts(facts, districtCode, industryCode) {
   return { ...facts, ...retried }
 }
 
-// 화면에서 "이 자료를 불러오다 실패했는지" 물을 때 쓴다. 예전에 저장된 결과에는 failedSources가 없다.
+// 화면에서 "이 자료를 불러오다 실패했는지" 물을 때 쓴다.
 export function isFactFailed(facts, sourceName) {
   return facts?.failedSources?.includes(sourceName) ?? false
 }

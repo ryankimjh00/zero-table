@@ -1,8 +1,7 @@
 // 화면 주소와 분석 모드를 한곳에 모은다.
 import { QUESTION_STEPS } from './questions.js'
 
-// 주소를 글자로 직접 쓰면 오타가 나도 오류 없이 첫 화면으로 가 버린다.
-// 여기 이름을 가져다 쓰면 이름을 틀렸을 때 빌드에서 바로 오류가 난다.
+// 주소를 글자로 쓰면 오타가 나도 조용히 첫 화면으로 간다. 이름으로 쓰면 틀릴 때 빌드 오류가 난다.
 
 export const START_PATH = '/'
 export const INPUT_PATH = '/input'
