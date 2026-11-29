@@ -4,10 +4,7 @@ export function RealBadge() {
   return <span className="src-badge real">실제 API</span>
 }
 
-export function DummyBadge({ children = '더미' }) {
+export function DummyBadge({ children = '시연용' }) {
   return <span className="src-badge dummy">{children}</span>
 }
 
-export function TempBadge() {
-  return <span className="src-badge temp">임시</span>
-}

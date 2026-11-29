@@ -20,7 +20,7 @@ export default function ResultOpenPage() {
           <span className="pill green">5개 영역 입력 완료</span>
           <button type="button" className="icon-button" aria-label="닫기" onClick={() => navigate(questionsPath(LAST_QUESTION_STEP))}>×</button>
         </div>
-        <h1 id="open-title" className="title">상세 적합도와 보고서를 확인해보세요 <DummyBadge>광고 더미</DummyBadge></h1>
+        <h1 id="open-title" className="title">상세 적합도와 보고서를 확인해보세요 <DummyBadge /></h1>
         <p className="lead">종합 적합도 · 5개 영역별 평가 · 근거와 개선 방향을 한 번에 볼 수 있어요.</p>
         <div className="check-box">
           <p className="check-title">광고 1회로 이번 상세 결과와 보고서를 함께 열어요</p>

@@ -70,7 +70,10 @@ export default function CriteriaSection({ assessment, quarter }) {
         <div className="panel">
           <h3>영업 시간 대안</h3>
           {assessment.suggestions.map((s) => (
-            <p key={s.suggestedTime}>{labelOf('mainTime', s.currentTime)}({s.currentTimeScore}점) 대신 {labelOf('mainTime', s.suggestedTime)}({s.suggestedTimeScore}점)을 검토해보세요.</p>
+            <p key={s.suggestedTime}>
+              {labelOf('mainTime', s.currentTime)}({s.currentTimeScore}점) 대신
+              {' '}{labelOf('mainTime', s.suggestedTime)}({s.suggestedTimeScore}점)을 검토해보세요.
+            </p>
           ))}
         </div>
       )}

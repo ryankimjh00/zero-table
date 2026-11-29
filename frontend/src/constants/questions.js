@@ -1,6 +1,7 @@
 // 추가 질문 단계별 문항과 기본 응답값을 정의한다.
 // 화면은 이 데이터를 읽어 그리므로 질문을 바꿀 때는 이 파일만 고친다.
 // multiplier는 만 원 등 화면 단위를 서버 원 단위로 바꾸기 위해 곱하는 값이다.
+// example은 빈 칸에 회색으로 보여 주는 예시다. 입력값이 아니라 서버로 보내지 않는다.
 
 const UNDECIDED = { value: 'UNDECIDED', label: '미정' }
 
@@ -62,31 +63,34 @@ export const QUESTION_STEPS = [
     questions: [
       {
         type: 'number', title: '목표로 하는 월 매출은 얼마인가요?',
-        fields: [{ key: 'targetMonthlySales', unit: '만 원 / 월', multiplier: 10000, integer: true }],
+        fields: [{ key: 'targetMonthlySales', unit: '만 원 / 월', multiplier: 10000, integer: true, example: '2000' }],
       },
       {
         type: 'number', title: '대표 메뉴의 예상 판매 가격은 얼마인가요?',
-        fields: [{ key: 'menuPrice', unit: '원', integer: true }],
+        fields: [{ key: 'menuPrice', unit: '원', integer: true, example: '12000' }],
       },
       {
         type: 'number', title: '예상하는 매장 규모는 어느 정도인가요?',
-        fields: [{ key: 'areaPyeong', unit: '평' }, { key: 'seatCount', unit: '좌석', integer: true }],
+        fields: [
+          { key: 'areaPyeong', unit: '평', example: '10' },
+          { key: 'seatCount', unit: '좌석', integer: true, example: '15' },
+        ],
       },
       {
         type: 'number', title: '한 번에 몇 팀을 받을 수 있나요?',
-        fields: [{ key: 'tableCount', unit: '테이블', integer: true }],
+        fields: [{ key: 'tableCount', unit: '테이블', integer: true, example: '5' }],
       },
       {
         type: 'number', title: '하루에 테이블이 몇 번 정도 회전할 것으로 예상하나요?',
-        fields: [{ key: 'dailyTurns', unit: '회전 / 일' }],
+        fields: [{ key: 'dailyTurns', unit: '회전 / 일', example: '3' }],
       },
       {
         type: 'number', title: '한 달에 며칠 정도 영업할 계획인가요?',
-        fields: [{ key: 'monthlyOperatingDays', unit: '일 / 월', integer: true, min: 1, max: 31 }],
+        fields: [{ key: 'monthlyOperatingDays', unit: '일 / 월', integer: true, min: 1, max: 31, example: '25' }],
       },
       {
         type: 'number', title: '하루 평균 몇 팀이 방문할 것으로 예상하나요?',
-        fields: [{ key: 'expectedDailyTeams', unit: '팀 / 일', integer: true }],
+        fields: [{ key: 'expectedDailyTeams', unit: '팀 / 일', integer: true, example: '15' }],
       },
     ],
   },
@@ -97,12 +101,12 @@ export const QUESTION_STEPS = [
     questions: [
       {
         type: 'number', title: '초기 창업에 사용할 수 있는 자본금은 얼마인가요?',
-        fields: [{ key: 'startupCapital', unit: '만 원', multiplier: 10000, integer: true }],
+        fields: [{ key: 'startupCapital', unit: '만 원', multiplier: 10000, integer: true, example: '5000' }],
       },
       {
         type: 'number', title: '매월 매장 운영에 사용할 수 있는 자금은 얼마인가요?',
         hint: '월 운영 자금은 임대료만이 아니라 인건비·재료비 등 운영에 쓸 수 있는 전체 자금이에요.',
-        fields: [{ key: 'monthlyCapital', unit: '만 원 / 월', multiplier: 10000, integer: true }],
+        fields: [{ key: 'monthlyCapital', unit: '만 원 / 월', multiplier: 10000, integer: true, example: '300' }],
       },
       {
         type: 'choice', key: 'experience', title: '외식업에서 일하거나 매장을 운영한 경험이 있나요?',
@@ -130,24 +134,25 @@ export const NUMBER_FIELDS = QUESTION_STEPS
   .filter((q) => q.type === 'number')
   .flatMap((q) => q.fields)
 
-// 처음 화면에 채워 둘 기본 응답값으로, 숫자는 화면 단위 그대로 두고 null은 '미정'을 뜻한다.
+// 처음에는 아무것도 고르지 않은 상태로 시작한다.
+// 선택형은 null(고르지 않음), 숫자는 ''(빈 칸). 숫자 칸의 null은 '미정' 체크를 뜻해서 쓰지 않는다.
 export const DEFAULT_ANSWERS = {
-  customerType: 'WORKER',
-  ageGroup: 'THIRTIES',
-  visitPurpose: 'WORK_SCHOOL',
-  businessDays: 'WEEKDAYS',
-  mainTime: 'LUNCH',
-  canAdjustHours: 'YES',
-  targetMonthlySales: '2000',
-  menuPrice: '12000',
-  areaPyeong: '10',
-  seatCount: '15',
-  tableCount: '5',
-  dailyTurns: '3',
-  monthlyOperatingDays: '25',
-  expectedDailyTeams: '15',
-  startupCapital: '5000',
-  monthlyCapital: '300',
-  experience: 'EMPLOYEE',
-  participation: 'FULL_TIME',
+  customerType: null,
+  ageGroup: null,
+  visitPurpose: null,
+  businessDays: null,
+  mainTime: null,
+  canAdjustHours: null,
+  targetMonthlySales: '',
+  menuPrice: '',
+  areaPyeong: '',
+  seatCount: '',
+  tableCount: '',
+  dailyTurns: '',
+  monthlyOperatingDays: '',
+  expectedDailyTeams: '',
+  startupCapital: '',
+  monthlyCapital: '',
+  experience: null,
+  participation: null,
 }

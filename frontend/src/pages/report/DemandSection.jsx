@@ -2,7 +2,7 @@
 import { RealBadge } from '../../components/Badges.jsx'
 import FactsRetryNotice from '../../components/FactsRetryNotice.jsx'
 import { isFactFailed } from '../../api.js'
-import { count, FAILED_TEXT, won } from '../../format.js'
+import { count, factText, UNDECIDED_TEXT, won } from '../../format.js'
 import { labelOf } from './reportLabels.js'
 
 // 한 달 영업일 기본 가정값. 입력값이 없을 때 사용한다.
@@ -19,13 +19,14 @@ export default function DemandSection({
   menuPrice,
 }) {
   const mainTimeLabel = labelOf('mainTime', mainTime)
+  const hasMainTime = Boolean(mainTime) && mainTime !== 'UNDECIDED'
 
   const operatingDays = monthlyOperatingDays || DEFAULT_OPERATING_DAYS
   const operatingDaysLabel = monthlyOperatingDays
     ? `월 ${monthlyOperatingDays}일 영업`
     : `월 ${DEFAULT_OPERATING_DAYS}일 영업 가정`
 
-  // 목표 매출이나 메뉴 가격이 없으면 판매량을 계산할 수 없어 '미입력'으로 표시한다.
+  // 목표 매출이나 메뉴 가격이 없으면 판매량을 계산할 수 없어 '미정'으로 표시한다.
   // 반올림하면 목표에 조금 못 미칠 수 있어 올림한다.
   const hasSalesAndPrice = Boolean(targetMonthlySales && menuPrice)
   const monthlySalesQuantity = hasSalesAndPrice ? Math.ceil(targetMonthlySales / menuPrice) : null
@@ -44,13 +45,14 @@ export default function DemandSection({
 
   // 불러오지 못한 자료의 칸은 '자료 없음' 대신 '불러오지 못함'으로 쓴다
   const salesFailed = isFactFailed(facts, 'sales')
-  const valueOrFailed = (sourceName, text) => (isFactFailed(facts, sourceName) ? FAILED_TEXT : text)
   const chartEmptyMessage = (text) => (salesFailed ? '매출 자료를 불러오지 못했어요.' : text)
 
   return (
     <section id="demand" className="report-section">
       <p className="eyebrow">02 / 고객과 수요</p>
-      <h2 className="section-title">{mainTimeLabel} 시간대를 중심으로 살펴봐요</h2>
+      <h2 className="section-title">
+        {hasMainTime ? `${mainTimeLabel} 시간대를 중심으로 살펴봐요` : '시간대별 수요를 살펴봐요'}
+      </h2>
       <FactsRetryNotice
         facts={facts}
         usedSources={['sales', 'pedestrians', 'residents']}
@@ -65,15 +67,15 @@ export default function DemandSection({
         <div className="three-col demand-fact-cards">
           <div className="demand-fact-card">
             <span className="muted small">분기 유동인구</span>
-            <strong className="demand-fact-value">{valueOrFailed('pedestrians', count(facts.pedestrians, '명'))}</strong>
+            <strong className="demand-fact-value">{factText(facts, 'pedestrians', count(facts.pedestrians, '명'))}</strong>
           </div>
           <div className="demand-fact-card">
             <span className="muted small">상주인구</span>
-            <strong className="demand-fact-value">{valueOrFailed('residents', count(facts.residents, '명'))}</strong>
+            <strong className="demand-fact-value">{factText(facts, 'residents', count(facts.residents, '명'))}</strong>
           </div>
           <div className="demand-fact-card">
             <span className="muted small">분기 업종 추정매출</span>
-            <strong className="demand-fact-value">{valueOrFailed('sales', won(facts.quarterSales))}</strong>
+            <strong className="demand-fact-value">{factText(facts, 'sales', won(facts.quarterSales))}</strong>
           </div>
         </div>
       </div>
@@ -86,7 +88,7 @@ export default function DemandSection({
             isSelected={(slot) => slot.label === mainTimeLabel}
             emptyMessage={chartEmptyMessage('이 상권·업종의 시간대 매출 자료가 없어요.')}
           />
-          <p className="muted small">가장 높은 시간대를 100으로 맞춘 값이에요.</p>
+          <p className="muted small">시간당 매출 기준으로 최댓값을 100으로 환산한 상대 지수예요.</p>
         </div>
         <div className="panel">
           <div className="row-between"><h3>연령대별 매출 지수</h3><RealBadge /></div>
@@ -111,19 +113,19 @@ export default function DemandSection({
       <div className="three-col">
         <div className="panel">
           <p className="muted small">입력한 월 매출 목표</p>
-          <p className="stat">{won(targetMonthlySales, '미입력')}</p>
+          <p className="stat">{won(targetMonthlySales, UNDECIDED_TEXT)}</p>
         </div>
         <div className="panel">
           <p className="muted small">대표 메뉴 기준 필요 판매량 (월)</p>
           <p className="stat">
-            {hasSalesAndPrice ? `${monthlySalesQuantity.toLocaleString()}개` : '미입력'}
+            {hasSalesAndPrice ? count(monthlySalesQuantity, '개') : UNDECIDED_TEXT}
           </p>
           <p className="muted small">목표 매출 ÷ 대표 메뉴 가격</p>
         </div>
         <div className="panel">
           <p className="muted small">대표 메뉴 기준 필요 판매량 (하루)</p>
           <p className="stat">
-            {hasSalesAndPrice ? `${dailySalesQuantity.toLocaleString()}개` : '미입력'}
+            {hasSalesAndPrice ? count(dailySalesQuantity, '개') : UNDECIDED_TEXT}
           </p>
           <p className="muted small">{operatingDaysLabel}</p>
         </div>

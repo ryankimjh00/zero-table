@@ -18,13 +18,13 @@ export default function Layout() {
           <nav className="site-nav">
             <NavLink to={START_PATH} end>아이디어 분석</NavLink>
             <NavLink to={ABOUT_PATH}>서비스 소개</NavLink>
-            {/* 로그인은 더미: 누르면 안내만 보여 준다 */}
+            {/* 로그인은 시연용: 누르면 안내만 보여 준다 */}
             <button type="button" className="link-button" onClick={() => setLoginNotice(true)}>로그인</button>
           </nav>
         </div>
         {loginNotice && (
           <div className="dummy-banner">
-            프로토타입에서는 로그인이 더미예요. 로그인 없이 모든 흐름을 볼 수 있어요.
+            로그인은 시연용이라 실제로 동작하지 않아요. 로그인 없이 모든 기능을 이용할 수 있어요.
             <button type="button" className="link-button" onClick={() => setLoginNotice(false)}>닫기</button>
           </div>
         )}

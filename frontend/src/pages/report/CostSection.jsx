@@ -1,5 +1,5 @@
 // 보고서 04 비용과 자본: 입력한 자본과 아직 확인하지 않은 비용을 보여 준다.
-import { won } from '../../format.js'
+import { UNDECIDED_TEXT, won } from '../../format.js'
 
 // 후보 점포 견적을 받기 전이라 아직 금액을 모르는 비용
 const PENDING_COST_ITEMS = ['보증금', '권리금', '시설비', '임대료']
@@ -18,8 +18,8 @@ export default function CostSection({ startupCapital, monthlyCapital }) {
         <div className="panel">
           <h3>입력한 자본과 확인 필요 비용</h3>
           <ul className="fact-list">
-            <li><span>초기 자본금</span><strong>{won(startupCapital, '미입력')}</strong></li>
-            <li><span>월 운영 자금</span><strong>{won(monthlyCapital, '미입력')}</strong></li>
+            <li><span>초기 자본금</span><strong>{won(startupCapital, UNDECIDED_TEXT)}</strong></li>
+            <li><span>월 운영 자금</span><strong>{won(monthlyCapital, UNDECIDED_TEXT)}</strong></li>
             <li>
               <span>확인 필요 비용</span>
               <strong>{PENDING_COST_ITEMS.join(' · ')}</strong>
