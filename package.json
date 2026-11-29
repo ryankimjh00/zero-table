@@ -1,0 +1,9 @@
+{
+  "name": "zero-table",
+  "private": true,
+  "description": "제로테이블: 서울시 상권 공공데이터로 외식 창업 아이디어를 점검하는 웹 서비스",
+  "scripts": {
+    "postinstall": "npm install --prefix frontend",
+    "start": "npm run dev --prefix frontend"
+  }
+}
