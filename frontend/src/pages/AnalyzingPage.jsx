@@ -28,8 +28,7 @@ export default function AnalyzingPage() {
     let cancelled = false // 화면을 떠난 뒤 늦게 온 응답은 무시한다
     const body = isDetail ? detailBody() : baseBody()
 
-    // 상권 자료는 일부가 실패해도 결과에 실패 목록을 담아 돌아온다.
-    // 그래서 여기서 실패로 끝나는 경우는 점수 계산(assess)이 실패했을 때뿐이다.
+    // 상권 자료 실패는 결과 안에 담겨 오므로, 여기 오류는 점수 계산 실패다
     Promise.all([assess(body), loadDistrictFacts(body.districtCode, body.industryCode)])
       .then(([assessment, facts]) => {
         if (cancelled) return
@@ -51,7 +50,7 @@ export default function AnalyzingPage() {
     return () => {
       cancelled = true
     }
-    // 들어올 때와 [다시 시도]를 눌렀을 때만 요청하면 되므로 의존성을 모드와 시도 횟수로만 둔다.
+    // 들어올 때와 [다시 시도] 때만 요청한다
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDetail, attempt])
 

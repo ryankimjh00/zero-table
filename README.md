@@ -33,9 +33,9 @@ npm start
 ## 서버 연결
 
 프론트엔드는 이미 배포되어 있는 백엔드 서버(https://webframework.monithub.org)에 연결됩니다.
-**백엔드를 따로 실행하지 않아도** 위 두 명령만으로 모든 화면과 분석 결과를 확인할 수 있습니다.
+백엔드를 따로 실행하지 않아도 위 두 명령만으로 모든 기능을 사용할 수 있습니다.
 
-## 사용 순서 (시연 흐름)
+## 사용 방법
 
 1. 시작 화면에서 **상세 분석 시작하기**를 누릅니다.
 2. 음식, 업종, 동네, 판매 방식을 입력합니다. 업종과 동네는 꼭 골라야 다음으로 넘어갑니다.
@@ -47,12 +47,10 @@ npm start
 
 ## 폴더 구성
 
-- `frontend/`: React 웹 화면. 코드 구조는 [frontend/README.md](frontend/README.md) 7장
+- `frontend/`: React 웹 화면. 코드 구조는 [frontend/README.md](frontend/README.md) 3장
 - `backend/`: Java 17 · Spring Boot · SQLite 백엔드 API. 자세한 내용은 [backend/README.md](backend/README.md)
 
 ## (선택) 백엔드를 직접 실행하는 경우
-
-채점에는 필요하지 않습니다. 로컬에서 백엔드를 직접 띄워 보고 싶을 때만 참고합니다.
 
 - JDK 17 이상, Python 3, curl이 필요합니다.
 - `backend` 폴더에서 `./scripts/run-local.sh`를 실행하면 http://localhost:8080 에서 서버가 켜집니다.

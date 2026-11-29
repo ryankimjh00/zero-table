@@ -26,7 +26,7 @@ function formatDistance(meters) {
 export default function LocationSection({ currentDistrict, industryCode, currentFacts, onRetryFacts }) {
   const [nearby, setNearby] = useState([])
   const [status, setStatus] = useState('loading')
-  // 주변 상권 목록 자체를 못 받았을 때 다시 시도하려고 숫자를 올려 아래 useEffect를 다시 돌린다
+  // 이 숫자를 올리면 아래 useEffect가 다시 실행돼 주변 상권 목록을 다시 불러온다
   const [loadCount, setLoadCount] = useState(0)
   // 지금 다시 불러오는 중인 비교 상권 코드
   const [retryingCode, setRetryingCode] = useState(null)

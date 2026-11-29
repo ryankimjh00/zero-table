@@ -22,7 +22,7 @@ export default function ReportPage() {
   const { assessment, facts, requestBody: plan, input } = detailResult
   const { base, answers } = input
 
-  // 불러오지 못한 상권 자료만 다시 받아 결과에 넣는다. 결과가 바뀌면 새로고침용 저장도 같이 바뀐다.
+  // 불러오지 못한 상권 자료만 다시 받아 결과에 넣는다.
   async function retryFacts() {
     const retried = await retryFailedFacts(facts, plan.districtCode, plan.industryCode)
     setDetailResult((prev) => ({ ...prev, facts: retried }))
